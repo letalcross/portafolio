@@ -1,0 +1,134 @@
+/* =========================
+   RESET BASE
+========================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0f0f0f;
+    color: white;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+/* =========================
+   GRID PRINCIPAL
+========================= */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columnas desktop */
+    grid-auto-rows: 20px; /* base para masonry */
+    grid-auto-flow: dense;
+    gap: 12px;
+    padding: 120px 20px 20px; /* espacio arriba por navbar */
+}
+
+.grid__item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.grid__item:hover {
+    transform: scale(1.03);
+}
+
+.grid__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================
+   TODOS LOS BLOQUES IGUALES
+========================= */
+.project {
+    grid-row: span 25; /* altura base uniforme */
+}
+
+/* Opcional: darle un poco de variación tipo masonry */
+.project:nth-of-type(3n) {
+    grid-row: span 28;
+}
+
+.project:nth-of-type(4n) {
+    grid-row: span 22;
+}
+
+/* =========================
+   OVERLAY
+========================= */
+.overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    text-align: center;
+    color: white;
+}
+
+.grid__item:hover .overlay {
+    opacity: 1;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* Tablet: 2 columnas */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 15px;
+    }
+}
+
+/* Móvil: 1 columna */
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+    }
+
+    .grid__item {
+        grid-column: span 1 !important;
+        grid-row: auto !important;
+    }
+}

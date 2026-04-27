@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap');
+
+body{
+    font-family: 'Inter', sans-serif;
+    background: rgb(35, 34, 35);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    border: 0.5px solid white;
+}
+
+.container{
+    background:  rgb(35, 34, 35);
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.gallery__title{
+    
+    margin:50px;
+    font-size: 2rem;
+    font-weight: 300;
+    color: white;
+    text-align: center;
+}
+
+.gallery__title::after{
+    content: "";
+    display: block;
+    height: 4px;
+    background: crimson;
+    width: 200px;
+    margin-top: 20px;
+}
+
+.gallery__grid{
+    padding: 50px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 5px;
+    grid-auto-rows: 350px;
+   
+}
+
+.gallery__img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+}
